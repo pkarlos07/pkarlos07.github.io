@@ -1,12 +1,384 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Projects &amp; classwork | Peter Karlos</title><meta name="description" content="Peter Karlos — Computer Engineering at UIUC. Experience and projects in hardware, embedded systems, operating systems, and GPU computing."><link rel="stylesheet" href="styles.css"></head><body>
-<a class="skip" href="#main">Skip to content</a>
-<header><a class="identity" href="index.html">Peter Karlos</a><nav aria-label="Main navigation"><a href="index.html">About me</a><a href="experience.html">Experience</a><a href="projects.html" aria-current="page">Projects & classwork</a><a href="resume.html">Resume</a></nav></header>
-<main id="main"><section aria-labelledby="projects-title" class="page" id="projects"><div class="page-heading"><h1 id="projects-title">Projects &amp; classwork</h1><p>Selected projects in hardware, operating systems, and GPU computing. Each project has a separate page with more detail.</p></div>
-<div class="project-grid">
-<article class="project" data-category="hardware"><div class="project-body"><h2><a href="projects/rv32i-processor.html">Pipelined RV32I Processor</a></h2><p>A five-stage RISC-V processor designed in SystemVerilog, with branch prediction, hazard stalling, and memory support.</p><div class="tags"><span>SystemVerilog</span><span>RTL</span><span>Verdi</span></div><a class="project-link" href="projects/rv32i-processor.html">Read about this project →</a></div></article>
-<article class="project" data-category="systems"><div class="project-body"><h2><a href="projects/triangleos.html">TriangleOS</a></h2><p>A 64-bit RISC-V operating system written in C, with system calls, device drivers, threading, and a custom filesystem.</p><div class="tags"><span>C</span><span>RISC-V</span><span>Virtual memory</span></div><a class="project-link" href="projects/triangleos.html">Read about this project →</a></div></article>
-<article class="project" data-category="gpu"><div class="project-body"><h2><a href="projects/cuda-cnn.html">Parallel CNN Forward Pass</a></h2><p>Parallelized a convolutional neural network forward pass in CUDA and optimized GPU compute throughput and memory bandwidth.</p><div class="tags"><span>CUDA</span><span>C++</span><span>Nsight</span></div><a class="project-link" href="projects/cuda-cnn.html">Read about this project →</a></div></article>
-<article class="project" data-category="hardware"><div class="project-body"><h2><a href="projects/hdmi-text-controller.html">HDMI Text Controller</a></h2><p>An AXI4-Lite graphics peripheral with memory-mapped VRAM supporting a 2,400-character HDMI text display.</p><div class="tags"><span>SystemVerilog</span><span>AXI4-Lite</span><span>Vivado / Vitis</span></div><a class="project-link" href="projects/hdmi-text-controller.html">Read about this project →</a></div></article>
-</div><div class="section-heading"><h2>Relevant coursework</h2></div><div class="courses"><article><span>ECE 411</span><div><h3>Computer Organization &amp; Design</h3><p>Processor architecture, memory systems, and digital logic.</p></div></article><article><span>ECE 391</span><div><h3>Computer Systems Engineering</h3><p>Operating systems development and low-level programming in C and RISC-V.</p></div></article><article><span>ECE 408</span><div><h3>Applied Parallel Programming</h3><p>GPU computing, CUDA, and performance optimization on many-core systems.</p></div></article></div></section></main>
-<footer><span>Peter Karlos · Computer Engineering, UIUC</span><div><a href="mailto:pkarlos07@gmail.com">Email</a><a href="https://www.linkedin.com/in/peter-karlos" target="_blank" rel="noopener">LinkedIn</a><a href="assets/Peter_Karlos_Resume.pdf">Resume (PDF)</a></div></footer></body></html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Projects &amp; classwork | Peter Karlos</title>
+        <meta
+            name="description"
+            content="Peter Karlos — Computer Engineering at UIUC. Experience and projects in hardware, embedded systems, operating systems, and GPU computing."
+        />
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <a class="skip" href="#main">Skip to content</a>
+        <header>
+            <a class="identity" href="index.html">Peter Karlos</a>
+            <nav aria-label="Main navigation">
+                <a href="index.html">About me</a
+                ><a href="experience.html">Experience</a
+                ><a href="projects.html" aria-current="page"
+                    >Projects & classwork</a
+                ><a href="resume.html">Resume</a>
+            </nav>
+        </header>
+        <main id="main">
+            <section
+                aria-labelledby="projects-title"
+                class="page"
+                id="projects"
+            >
+                <div class="page-heading">
+                    <h1 id="projects-title">Projects &amp; classwork</h1>
+                    <p>
+                        Selected projects which reflect my experience and
+                        skills. Each project has a separate page with more
+                        detail.
+                    </p>
+                </div>
+                <div
+                    class="project-filters"
+                    role="group"
+                    aria-label="Filter projects and coursework by category"
+                    hidden
+                >
+                    <button type="button" data-filter="all" aria-pressed="true">
+                        All
+                    </button>
+                    <button
+                        type="button"
+                        data-filter="hardware"
+                        aria-pressed="false"
+                    >
+                        Hardware
+                    </button>
+                    <button
+                        type="button"
+                        data-filter="systems"
+                        aria-pressed="false"
+                    >
+                        Systems
+                    </button>
+                    <button
+                        type="button"
+                        data-filter="gpu"
+                        aria-pressed="false"
+                    >
+                        GPU &amp; machine learning
+                    </button>
+                </div>
+                <div class="project-grid">
+                    <article class="project" data-category="hardware">
+                        <div class="project-body">
+                            <h2>
+                                <svg
+                                    class="project-icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <rect
+                                        x="6"
+                                        y="6"
+                                        width="12"
+                                        height="12"
+                                        rx="2"
+                                    />
+                                    <path
+                                        d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"
+                                    />
+                                    <rect x="10" y="10" width="4" height="4" />
+                                </svg>
+                                <a href="projects/rv32i-processor.html"
+                                    >Scrapdragon 0: Out-of-Order Processor</a
+                                >
+                            </h2>
+                            <p>
+                                An out-of-order processor project exploring
+                                dynamic instruction execution and processor
+                                design.
+                            </p>
+                            <div class="tags">
+                                <span>SystemVerilog</span><span>RTL</span
+                                ><span>Verdi</span>
+                            </div>
+                            <a
+                                class="project-link"
+                                href="projects/rv32i-processor.html"
+                                >Read about this project →</a
+                            >
+                        </div>
+                    </article>
+                    <article class="project" data-category="systems">
+                        <div class="project-body">
+                            <h2>
+                                <svg
+                                    class="project-icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M4 6h16v12H4zM7 10l2 2-2 2m4 0h4"
+                                    />
+                                    <path d="M7 3h10" />
+                                </svg>
+                                <a href="projects/triangleos.html"
+                                    >TriangleOS</a
+                                >
+                            </h2>
+                            <p>
+                                A 64-bit RISC-V operating system written in C,
+                                with system calls, device drivers, threading,
+                                and a custom filesystem.
+                            </p>
+                            <div class="tags">
+                                <span>C</span><span>RISC-V</span
+                                ><span>Virtual memory</span>
+                            </div>
+                            <a
+                                class="project-link"
+                                href="projects/triangleos.html"
+                                >Read about this project →</a
+                            >
+                        </div>
+                    </article>
+                    <article class="project" data-category="gpu">
+                        <div class="project-body">
+                            <h2>
+                                <svg
+                                    class="project-icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <circle cx="5" cy="6" r="2" />
+                                    <circle cx="5" cy="18" r="2" />
+                                    <circle cx="12" cy="12" r="2" />
+                                    <circle cx="19" cy="6" r="2" />
+                                    <circle cx="19" cy="18" r="2" />
+                                    <path
+                                        d="m7 7 3.5 3.5M7 17l3.5-3.5m3-3L17 7m-3.5 6.5L17 17"
+                                    />
+                                </svg>
+                                <a href="projects/cuda-cnn.html"
+                                    >Parallel CNN Forward Pass</a
+                                >
+                            </h2>
+                            <p>
+                                Parallelized a convolutional neural network
+                                forward pass in CUDA and optimized GPU compute
+                                throughput and memory bandwidth.
+                            </p>
+                            <div class="tags">
+                                <span>CUDA</span><span>C++</span
+                                ><span>Nsight</span>
+                            </div>
+                            <a
+                                class="project-link"
+                                href="projects/cuda-cnn.html"
+                                >Read about this project →</a
+                            >
+                        </div>
+                    </article>
+                    <article class="project" data-category="hardware">
+                        <div class="project-body">
+                            <h2>
+                                <svg
+                                    class="project-icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <rect
+                                        x="3"
+                                        y="4"
+                                        width="18"
+                                        height="13"
+                                        rx="2"
+                                    />
+                                    <path
+                                        d="M8 21h8m-4-4v4M7 9h4m-2-2v6m5-4h3"
+                                    />
+                                </svg>
+                                <a href="projects/hdmi-text-controller.html"
+                                    >HDMI Text Controller</a
+                                >
+                            </h2>
+                            <p>
+                                An AXI4-Lite graphics peripheral with
+                                memory-mapped VRAM supporting a 2,400-character
+                                HDMI text display.
+                            </p>
+                            <div class="tags">
+                                <span>SystemVerilog</span><span>AXI4-Lite</span
+                                ><span>Vivado / Vitis</span>
+                            </div>
+                            <a
+                                class="project-link"
+                                href="projects/hdmi-text-controller.html"
+                                >Read about this project →</a
+                            >
+                        </div>
+                    </article>
+                    <article class="project" data-category="gpu">
+                        <div class="project-body">
+                            <h2>
+                                <svg
+                                    class="project-icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 3h6m-6 3h4"
+                                    />
+                                </svg>
+                                <a
+                                    href="projects/essay-classification-model.html"
+                                    >Machine Learning Essay Classification
+                                    Model</a
+                                >
+                            </h2>
+                            <p>
+                                A machine learning project classifying essays as
+                                human-written or generated by a language model.
+                            </p>
+                            <div class="tags">
+                                <span>Machine learning</span
+                                ><span>Text classification</span
+                                ><span>Kaggle</span>
+                            </div>
+                            <a
+                                class="project-link"
+                                href="projects/essay-classification-model.html"
+                                >Read about this project →</a
+                            >
+                        </div>
+                    </article>
+                </div>
+                <div class="section-heading"><h2>Relevant coursework</h2></div>
+                <div class="courses">
+                    <article data-category="hardware">
+                        <span>ECE 425</span>
+                        <div>
+                            <h3>Introduction to VLSI System Design</h3>
+                            <p>
+                                CMOS circuit and logic design, chip layout,
+                                performance estimation, and VLSI design tools.
+                            </p>
+                        </div>
+                    </article>
+                    <article data-category="hardware">
+                        <span>ECE 411</span>
+                        <div>
+                            <h3>Computer Organization &amp; Design</h3>
+                            <p>
+                                Execution of advanced microarchitecture design,
+                                pipeline hazard management, branch prediction,
+                                cache hierarchies, out-of-order execution, and
+                                comprehensive hardware verification
+                                methodologies.
+                            </p>
+                        </div>
+                    </article>
+                    <article data-category="systems">
+                        <span>ECE 391</span>
+                        <div>
+                            <h3>Computer Systems Engineering</h3>
+                            <p>
+                                Implementation of low-level systems programming,
+                                concurrency control, interrupt handling, virtual
+                                memory management, and hardware-software
+                                interfaces through the construction of a working
+                                OS kernel from scratch.
+                            </p>
+                        </div>
+                    </article>
+                    <article data-category="gpu">
+                        <span>ECE 408</span>
+                        <div>
+                            <h3>Applied Parallel Programming</h3>
+                            <p>
+                                Application of GPU hardware architecture, memory
+                                coalescing, thread divergence, reduction
+                                patterns, and CUDA optimization strategies to
+                                achieve high-performance parallel computing.
+                            </p>
+                        </div>
+                    </article>
+                    <article data-category="hardware">
+                        <span>ECE 385</span>
+                        <div>
+                            <h3>Digital Systems Laboratory</h3>
+                            <p>
+                                Application of digital logic design principles
+                                to physical hardware using FPGAs, mastering
+                                SystemVerilog, synchronous timing, testbenches,
+                                and bus protocols to build complex custom
+                                processors.
+                            </p>
+                        </div>
+                    </article>
+                    <article data-category="gpu">
+                        <span>ECE 364</span>
+                        <div>
+                            <h3>Applied Methods for Machine Learning</h3>
+                            <p>
+                                Development and optimization of fundamental
+                                neural network architectures, training
+                                pipelines, and machine learning classification
+                                models utilizing PyTorch.
+                            </p>
+                        </div>
+                    </article>
+                    <article data-category="systems">
+                        <span>CS 423</span>
+                        <div>
+                            <h3>Operating Systems Design</h3>
+                            <p>
+                                Development and optimization of fundamental
+                                neural network architectures, training
+                                pipelines, and machine learning classification
+                                models utilizing PyTorch.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <span>Peter Karlos · Computer Engineering, UIUC</span>
+            <div>
+                <a href="mailto:pkarlos07@gmail.com">Email</a
+                ><a
+                    href="https://www.linkedin.com/in/peter-karlos"
+                    target="_blank"
+                    rel="noopener"
+                    >LinkedIn</a
+                ><a href="assets/Peter_Karlos_Resume.pdf">Resume (PDF)</a>
+            </div>
+        </footer>
+        <script src="projects.js"></script>
+    </body>
+</html>

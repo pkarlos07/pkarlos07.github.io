@@ -1,6 +1,103 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TriangleOS | Peter Karlos</title><meta name="description" content="Peter Karlos — Computer Engineering at UIUC. Experience and projects in hardware, embedded systems, operating systems, and GPU computing."><link rel="stylesheet" href="../styles.css"></head><body>
-<a class="skip" href="#main">Skip to content</a>
-<header><a class="identity" href="../index.html">Peter Karlos</a><nav aria-label="Main navigation"><a href="../index.html">About me</a><a href="../experience.html">Experience</a><a href="../projects.html" aria-current="page">Projects & classwork</a><a href="../resume.html">Resume</a></nav></header>
-<main id="main"><article class="project-detail"><a class="back-link" href="../projects.html">← All projects</a><h1>TriangleOS</h1><p class="project-tech">C · RISC-V · Virtual memory</p><h2>Overview</h2><p>A 64-bit RISC-V operating system written in C, with system calls, device drivers, threading, and a custom filesystem.</p><h2>Kernel features</h2><ul><li>System calls and device drivers.</li><li>Threading, process scheduling, and exception handling.</li><li>Custom filesystem and Sv39 virtual memory paging.</li></ul><h2>Userspace support</h2><p>Implemented exception handling, a process scheduler, and Sv39 virtual memory paging to support concurrent userspace execution.</p></article></main>
-<footer><span>Peter Karlos · Computer Engineering, UIUC</span><div><a href="mailto:pkarlos07@gmail.com">Email</a><a href="https://www.linkedin.com/in/peter-karlos" target="_blank" rel="noopener">LinkedIn</a><a href="../assets/Peter_Karlos_Resume.pdf">Resume (PDF)</a></div></footer></body></html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>TriangleOS | Peter Karlos</title>
+        <meta
+            name="description"
+            content="Peter Karlos — Computer Engineering at UIUC. Experience and projects in hardware, embedded systems, operating systems, and GPU computing."
+        />
+        <link rel="stylesheet" href="../styles.css" />
+    </head>
+    <body>
+        <a class="skip" href="#main">Skip to content</a>
+        <header>
+            <a class="identity" href="../index.html">Peter Karlos</a>
+            <nav aria-label="Main navigation">
+                <a href="../index.html">About me</a
+                ><a href="../experience.html">Experience</a
+                ><a href="../projects.html" aria-current="page"
+                    >Projects & classwork</a
+                ><a href="../resume.html">Resume</a>
+            </nav>
+        </header>
+        <main id="main">
+            <article class="project-detail">
+                <a class="back-link" href="../projects.html">← All projects</a>
+                <h1>TriangleOS</h1>
+                <p class="project-tech">C · RISC-V · Virtual memory</p>
+                <h2>Overview</h2>
+                <p>
+                    A 64-bit RISC-V operating system written in C, with system
+                    calls, device drivers, threading, and a custom filesystem.
+                </p>
+                <h2>Design</h2>
+                <p>
+                    The kernel provides system calls and device drivers as the
+                    interface between userspace programs and hardware. A custom
+                    filesystem organizes persistent data and makes it available
+                    to programs through the operating system.
+                </p>
+                <p>
+                    Threading and process scheduling support concurrent
+                    execution, while exception handling transfers control back
+                    to the kernel when a program needs service or encounters a
+                    fault. Sv39 paging provides the virtual memory foundation
+                    for userspace execution.
+                </p>
+                <h2>Code samples</h2>
+                <details class="code-sample">
+                    <summary>Thread scheduling and context switching</summary>
+                    <a class="project-image" href="../assets/triangleos_sample_1.png">
+                        <img
+                            src="../assets/triangleos_sample_1.png"
+                            alt="Thread scheduling and context switching (open full size)"
+                            width="584"
+                            height="738"
+                            loading="lazy"
+                        />
+                    </a>
+                </details>
+                <details class="code-sample">
+                    <summary>Writing to the UART transmit buffer</summary>
+                    <a class="project-image" href="../assets/triangleos_sample_2.png">
+                        <img
+                            src="../assets/triangleos_sample_2.png"
+                            alt="Writing to the UART transmit buffer (open full size)"
+                            width="565"
+                            height="580"
+                            loading="lazy"
+                        />
+                    </a>
+                </details>
+                <details class="code-sample">
+                    <summary>Mapping a virtual page in the page table</summary>
+                    <a class="project-image" href="../assets/triangleos_sample_3.png">
+                        <img
+                            src="../assets/triangleos_sample_3.png"
+                            alt="Mapping a virtual page in the page table (open full size)"
+                            width="629"
+                            height="819"
+                            loading="lazy"
+                        />
+                    </a>
+                </details>
+                <h2>Repository</h2>
+                <p>Repository not avaiable due to Academic Integrity</p>
+            </article>
+        </main>
+        <footer>
+            <span>Peter Karlos · Computer Engineering, UIUC</span>
+            <div>
+                <a href="mailto:pkarlos07@gmail.com">Email</a
+                ><a
+                    href="https://www.linkedin.com/in/peter-karlos"
+                    target="_blank"
+                    rel="noopener"
+                    >LinkedIn</a
+                ><a href="../assets/Peter_Karlos_Resume.pdf">Resume (PDF)</a>
+            </div>
+        </footer>
+    </body>
+</html>
